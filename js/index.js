@@ -218,7 +218,7 @@ class Batalla {
         
       }
       turno = !turno;  
-    }, 2000);
+    }, 3000);
   }
 
   resetearVidas(){
