@@ -42,7 +42,7 @@ class Luchador extends Persona {
     audio.play()
 
     return `
-      <span style="color: ${this.colorNombre}" class='mensaje-name'>${this.alias}</span> atacó a <span style="color: ${oponente.colorNombre}" class='mensaje-name'>${oponente.alias}</span> con ${arma.nombre} y le restó ${arma.poderDanio} puntos de vida quedando con ${oponente.vida} energía...
+      <span style="color: ${this.colorNombre}" class='message-name'>${this.alias}</span> atacó a <span style="color: ${oponente.colorNombre}" class='message-name'>${oponente.alias}</span> con ${arma.nombre} y le restó ${arma.poderDanio} puntos de vida quedando con ${oponente.vida} energía...
     `
   }
 
@@ -184,10 +184,10 @@ class Batalla {
 
   mostrarProgreso(mensaje, bando, energyBar) {
   mensaje.textContent = bando.luchador.vida <= 0 ? '0' : bando.luchador.vida
-  energyBar.style.width =  `${bando.luchador.vida}px` 
+  energyBar.style.width =  `${(bando.luchador.vida / 500) * 100}%` 
   if (bando.luchador.vida < 100) energyBar.style.background = '#ffff4d'
   if (bando.luchador.vida <= 0) {
-    energyBar.style.width = '500px'
+    energyBar.style.width = '100%'
     energyBar.style.background = 'red'
   }
 }
@@ -222,7 +222,6 @@ class Batalla {
   }
 
   resetearVidas(){
-    console.log('jugando de nuevo...')
     this.luchadoresSeleccionados.forEach((luchador) => {
       luchador.recargarVida()
     })
@@ -244,8 +243,8 @@ class Juego {
   renderizarJugadores(heroe, villano) {
     const contenedor = document.getElementById("contenedor");
     contenedor.innerHTML = `
-    <div style="display:flex; flex-direction: column">
-      <div style="display:flex">
+    <div class='battleLayout'>
+      <div class='card-layout'>
         <div class='card-container'>
           <p style='color: #fff'>${heroe.nombre} <span id='vida-heroe'>${heroe.vida}</span></p>
           <div class='energy-bar'>
@@ -280,7 +279,7 @@ class Juego {
     const batalla = new Batalla([heroe, villano]);
     btnIniciar.addEventListener('click', () => {
       batalla.batallar(mensaje, vidaHeroe, vidaVillain, heroeBar, villainBar)
-      mensaje.classList.add('mensaje')
+      mensaje.classList.add('message')
       mensaje.style.display = 'block'
       btnIniciar.style.display = 'none'
     })
@@ -292,7 +291,7 @@ class Juego {
       <div id="main" class="main">
         <h1>Battle Game</h1>
         <button class="custom-button">Seleccionar luchadores</button>
-        <p>2025 - @battle game</p>
+        <p>2026 - @battle game</p>
       </div>
     `
     const boton = document.querySelector("button");

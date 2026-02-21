@@ -8,11 +8,6 @@
 
 body {
   font-family: "Press Start 2P", system-ui;
-  /* background: url(../images/background.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  min-height: 100vh; */
 }
 
 .contenedor {
@@ -59,28 +54,41 @@ body {
   animation: visibility;
   animation-iteration-count: infinite;
   animation-duration: 1.5s;
-  
 }
 
 @keyframes visibility {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .custom-button:hover {
   animation: none;
 }
 
-.mensaje {
+.battleLayout {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-layout {
+  display: flex;
+}
+
+.message {
   margin: 30px;
-  background: rgba(255, 255, 255, .5); 
+  background: rgba(255, 255, 255, 0.5);
   border-radius: 5px;
   border: 3px solid #fff;
   padding: 20px;
   line-height: 30px;
 }
 
-.mensaje-name {
+.message-name {
   font-weight: bold;
   text-shadow: 1px 1px #000;
 }
@@ -95,27 +103,31 @@ body {
 
 .card-container img {
   width: 70%;
-  padding: 0
+  padding: 0;
 }
 
 .card-container p {
   font-size: 30px;
 }
 
-.energy-bar, .heroe-bar, .villain-bar {
-  height: 40px;
-  width: 500px;
-  border-radius: 3px;
-  margin-top: 20px;
-}
-
 .energy-bar {
-  background: #e6e6e6;
+  width: 100%;
+  max-width: 500px;
+  height: 40px;
+  background-color: #333;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 10px 0;
 }
 
-.heroe-bar, .villain-bar {
-  background: green;
-  margin-top: 0;
+.heroe-bar,
+.villain-bar {
+  height: 100%;
+  width: 100%;
+  background: #00ff00;
+  transition:
+    width 0.5s ease-in-out,
+    background-color 0.3s;
 }
 
 @media (max-width: 768px) {
@@ -137,50 +149,31 @@ body {
     width: 95%;
   }
 
-  .mensaje {
-    margin: 30px;
-    background: rgba(255, 255, 255, .5); 
-    border-radius: 5px;
-    border: 3px solid #fff;
-    padding: 20px;
-    line-height: 30px;
+  .card-layout {
+    flex-direction: column;
+    padding: 10px;
   }
 
-  .mensaje-name {
-    font-weight: bold;
-    text-shadow: 1px 1px #000;
+  .message {
+    margin: 10px;
+    padding: 10px;
+    font-size: 14px;
   }
 
   .card-container {
-    width: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 50px;
+    width: 100%;
+    padding-top: 10px;
   }
 
   .card-container img {
-    width: 70%;
-    padding: 0
+    width: 60%;
   }
 
   .card-container p {
-    font-size: 30px;
-  }
-
-  .energy-bar, .heroe-bar, .villain-bar {
-    height: 40px;
-    width: 500px;
-    border-radius: 3px;
-    margin-top: 20px;
+    font-size: 20px;
   }
 
   .energy-bar {
-    background: #e6e6e6;
-  }
-
-  .heroe-bar, .villain-bar {
-    background: green;
-    margin-top: 0;
+    height: 20px;
   }
 }
