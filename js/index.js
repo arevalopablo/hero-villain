@@ -240,25 +240,25 @@ class Juego {
     return personajeFinal;
   }
 
+  crearCard(luchador, bando) {
+    return `
+      <div class='card-container'>
+        <p style='color: #fff'>${luchador.nombre} <span id='vida-${bando}'>${luchador.vida}</span></p>
+        <div class='energy-bar'>
+          <div class='${bando}-bar'></div>
+        </div>
+        <img src='${luchador.imagen}' />
+      </div>
+    `
+  }
+
   renderizarJugadores(heroe, villano) {
     const contenedor = document.getElementById("contenedor");
     contenedor.innerHTML = `
     <div class='battleLayout'>
       <div class='card-layout'>
-        <div class='card-container'>
-          <p style='color: #fff'>${heroe.nombre} <span id='vida-heroe'>${heroe.vida}</span></p>
-          <div class='energy-bar'>
-            <div class='heroe-bar'></div>
-          </div>
-          <img src='${heroe.imagen}' />
-        </div>
-        <div class='card-container'>
-          <p style='color: #fff'>${villano.nombre} <span id='vida-villain'>${villano.vida}</span></p>
-          <div class='energy-bar'>
-            <div class='villain-bar'></div>
-          </div>
-          <img src='${villano.imagen}' />
-        </div>
+        ${this.crearCard(heroe, 'heroe')}
+        ${this.crearCard(villano, 'villain')}
       </div>
       <button class='custom-button' id='batallar'>Iniciar batalla</button>
       <p id='mensaje' style='display: none'>Iniciando batalla...</p>
